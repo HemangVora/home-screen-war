@@ -1,0 +1,17 @@
+# scratch work and local data
+.scratch/
+server/data/
+node_modules/
+.DS_Store
+
+# The widget folders keep only what was written by hand.
+# Everything else there is generated or copied in by the widget checker:
+# start.js, index.html, preview.json, review.json, replies.json, sheet-*.png, kept/, .rounds.json, .new
+/ios/*
+!/ios/widget.js
+!/ios/widget.json
+!/ios/look.json
+/android/*
+!/android/widget.js
+!/android/widget.json
+!/android/look.json

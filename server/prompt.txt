@@ -1,0 +1,20 @@
+Make me a Home Screen widget called "Home Screen War".
+
+It is a global tug-of-war between iPhone and Android: one shared rope, and every widget in the world shows the same live score.
+
+Score: GET https://home-screen-war.fly.dev/api/score returns JSON in this shape (the numbers are only an example):
+{"ios":120,"android":95,"total":215,"leader":"ios","lead":25,"today":{"ios":40,"android":31},"history":[-3,4,25],"ts":1797280000000}
+"leader" is "ios", "android" or "tie". "history" holds up to 24 hourly values of ios minus android, oldest first. "today" counts the pulls since midnight UTC.
+
+Pull: POST https://home-screen-war.fly.dev/api/pull with the JSON body {"team":"ios"} or {"team":"android"} adds one pull and returns the same JSON plus "ok":true. My team is fixed by my device: "ios" on an iPhone or iPad, "android" on an Android phone. No setting for it.
+
+Energy: I hold 20 pulls and get one back every 3 minutes. Keep that on my device. A tap on Pull sends one POST and spends one pull. With none left the button cannot pull, and the widget counts down live to my next pull. If the server answers 429 ({"ok":false,"error":"slow_down"} with the score) or the request fails, do not spend my pull, and still show the score.
+
+Show:
+- smallest size: who leads and by how much, and the Pull button
+- medium or wide size: the rope as a two-color bar with each side's share, both totals, who leads and by how much, Pull, and my pulls left
+- large size: all of that, plus a chart of the lead over the last 24 hours and today's pulls for each side
+
+A tap on the score opens the public scoreboard, https://home-screen-war.fly.dev/ . Refresh the score every 15 minutes.
+
+Look: bold and clean, striking at a glance. Two clearly different colors, one for each side. Only the plain words "iPhone" and "Android": no logos and no brand marks.

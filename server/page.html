@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Screen War: iPhone vs Android, one rope</title>
+<meta name="description" content="A global tug-of-war between iPhone and Android, played from a Home Screen widget. One shared rope, one live score. Your phone picks your side.">
+<meta name="theme-color" content="#F4F5F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0F14" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Home Screen War">
+<meta property="og:title" content="Home Screen War: iPhone vs Android, one rope">
+<meta property="og:description" content="A global tug-of-war played from a Home Screen widget. Every tap pulls for your side. See the live score and enlist.">
+<meta property="og:url" content="{{URL}}/">
+{{OGIMG}}
+<meta name="twitter:card" content="{{CARD}}">
+<meta name="twitter:title" content="Home Screen War: iPhone vs Android, one rope">
+<meta name="twitter:description" content="A global tug-of-war played from a Home Screen widget. Every tap pulls for your side. See the live score and enlist.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='15' height='32' rx='4' fill='%23CF3222'/%3E%3Crect x='17' width='15' height='32' rx='4' fill='%232459E0'/%3E%3C/svg%3E">
+<style>
+:root { --bg: #F4F5F8; --card: #FFFFFF; --ink: #14161C; --soft: #4A4F5A; --line: #DCDFE7; --ios: #CF3222; --and: #2459E0; --on: #FFFFFF; --well: #ECEEF3; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0D0F14; --card: #161922; --ink: #F2F3F5; --soft: #B4B9C4; --line: #2A2E3A; --ios: #FF6B5C; --and: #6E9BFF; --on: #0D0F14; --well: #1E222D; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, pre:focus-visible { outline: 3px solid var(--and); outline-offset: 3px; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 20px 0; }
+.mark { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .06em; font-size: 14px; text-transform: uppercase; }
+.mark i { display: flex; gap: 3px; } .mark i::before, .mark i::after { content: ""; width: 9px; height: 18px; border-radius: 3px; background: var(--ios); } .mark i::after { background: var(--and); }
+header nav { display: flex; align-items: center; gap: 16px; } header nav a:first-child { font-size: 15px; font-weight: 600; color: var(--soft); }
+.hero { padding: 28px 0 8px; }
+.who { margin: 0; font-size: clamp(20px, 3.6vw, 28px); font-weight: 600; color: var(--soft); }
+.lead { margin: 0; font-size: clamp(72px, 19vw, 168px); line-height: .95; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.lead.long { font-size: clamp(50px, 13vw, 140px); } .lead.longer { font-size: clamp(36px, 9.4vw, 110px); }
+[data-leader=ios] .lead { color: var(--ios); } [data-leader=android] .lead { color: var(--and); }
+.rope { position: relative; height: 44px; margin: 28px 0 14px; }
+.rope .bar { position: absolute; inset: 8px 0; display: flex; gap: 0; border-radius: 99px; overflow: hidden; background: var(--and); }
+.rope .bar b { display: block; background: var(--ios); width: 50%; transition: width .6s cubic-bezier(.2,.8,.2,1); }
+.rope .mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); opacity: .25; }
+.rope .knot { position: absolute; top: 0; left: 50%; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%; background: var(--ink); border: 7px solid var(--bg); transition: left .6s cubic-bezier(.2,.8,.2,1); }
+.sides { display: flex; justify-content: space-between; gap: 16px; }
+.side { min-width: 0; } .side + .side { text-align: right; }
+.side .name { font-weight: 700; font-size: 17px; } .side.ios .name { color: var(--ios); } .side.and .name { color: var(--and); }
+.side .n { font-size: clamp(30px, 7.4vw, 56px); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.side .pct { color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; }
+.live { display: flex; align-items: center; gap: 8px; margin: 22px 0 0; color: var(--soft); font-size: 14px; }
+.live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #1F9D55; } .live.off::before { background: var(--soft); }
+.grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; margin: 36px 0; }
+@media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; min-width: 0; }
+.card h2 { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--soft); }
+.today { display: grid; gap: 12px; }
+.today div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-weight: 700; }
+.today span:last-child { font-size: 34px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.today .ios span:first-child { color: var(--ios); } .today .and span:first-child { color: var(--and); }
+.chart { height: 150px; } .chart svg { display: block; width: 100%; height: 100%; }
+.chart .up { fill: var(--ios); } .chart .dn { fill: var(--and); } .chart .zero { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.note { margin: 10px 0 0; font-size: 14px; color: var(--soft); }
+.enlist { margin: 0 0 40px; padding: 28px; }
+.enlist h2 { margin: 0 0 6px; font-size: clamp(30px, 6vw, 44px); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.enlist p { margin: 0 0 16px; max-width: 60ch; }
+ol.steps { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: s; }
+ol.steps li { counter-increment: s; display: flex; gap: 12px; align-items: baseline; }
+ol.steps li::before { content: counter(s); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; transform: translateY(-1px); }
+pre { margin: 0; padding: 16px; background: var(--well); border-radius: 14px; font: 14px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 300px; overflow: auto; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 14px 0 0; } .row.top { margin: 0 0 16px; }
+button, .btn { appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 800; padding: 12px 24px; border-radius: 99px; background: var(--ink); color: var(--bg); min-height: 48px; display: inline-flex; align-items: center; text-decoration: none; }
+.btn.small { min-height: 40px; padding: 8px 18px; font-size: 15px; }
+button.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+button:active, .btn:active { transform: translateY(1px); }
+.row span { font-size: 14px; color: var(--soft); }
+ul.needs { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+ul.needs li { font-size: 14px; padding: 6px 12px; border-radius: 16px; background: var(--well); }
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 36px; }
+@media (max-width: 680px) { .rules { grid-template-columns: 1fr; } }
+.rules h3 { margin: 0 0 4px; font-size: 17px; } .rules p { margin: 0; font-size: 15px; color: var(--soft); }
+footer { padding: 8px 0 48px; font-size: 14px; color: var(--soft); } footer p { margin: 0 0 8px; max-width: 70ch; }
+@media (prefers-reduced-motion: reduce) { .rope .bar b, .rope .knot { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark"><i></i>Home Screen War</div>
+    <nav><a href="https://github.com/HemangVora/home-screen-war">Source</a><a class="btn small" href="{{OPEN}}" target="_blank" rel="noopener">Enlist</a></nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Live score">
+      <p class="who" id="who">Loading the score</p>
+      <p class="lead" id="lead">&nbsp;</p>
+      <div class="rope" id="rope" role="img" aria-label="The rope">
+        <div class="bar"><b id="bar"></b></div><div class="mid"></div><div class="knot" id="knot"></div>
+      </div>
+      <div class="sides">
+        <div class="side ios"><div class="name">iPhone</div><div class="n" id="ios">0</div><div class="pct" id="iosp">50% of the rope</div></div>
+        <div class="side and"><div class="name">Android</div><div class="n" id="and">0</div><div class="pct" id="andp">50% of the rope</div></div>
+      </div>
+      <p class="live off" id="live">Connecting</p>
+      <noscript><p class="note">This page needs JavaScript to read the live score from /api/score.</p></noscript>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Pulls today, UTC</h2>
+        <div class="today">
+          <div class="ios"><span>iPhone</span><span id="tios">0</span></div>
+          <div class="and"><span>Android</span><span id="tand">0</span></div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Lead over the last 24 hours</h2>
+        <div class="chart" id="chart" role="img" aria-label="The lead at the end of each of the last 24 hours"></div>
+        <p class="note" id="chartnote">Bars above the line: iPhone led that hour. Below: Android led.</p>
+      </section>
+    </div>
+
+    <section class="card enlist" id="enlist">
+      <h2>Enlist</h2>
+      <p>The war is fought from a Home Screen widget, and your phone picks your side. Claude builds the widget for you from this prompt.</p>
+      <ol class="steps">
+        <li>On your phone, tap Enlist: a new Claude chat opens with the prompt filled in.</li>
+        <li>Send it.</li>
+        <li>Add the widget from the card that Claude returns, and pull.</li>
+      </ol>
+      <div class="row top"><a class="btn" href="{{OPEN}}" target="_blank" rel="noopener">Enlist: open in Claude</a><button type="button" class="ghost" id="copy">Copy the prompt</button><span id="copied" role="status"></span></div>
+      <pre id="prompt" tabindex="0">{{PROMPT}}</pre>
+      <ul class="needs" aria-label="What you need">
+        <li>Claude Pro, Max or Ultra</li>
+        <li>iPhone or iPad on iOS 26.4 or later, or Android 12 or later</li>
+        <li>The newest Claude app</li>
+      </ul>
+    </section>
+
+    <section class="rules" aria-label="Rules">
+      <div><h3>One rope</h3><p>Every widget reads the same score from this server. A pull adds one for your side.</p></div>
+      <div><h3>20 pulls</h3><p>Your widget holds 20 pulls and gets one back every 3 minutes.</p></div>
+      <div><h3>A game, not a census</h3><p>The server only limits how fast one address can pull, and a widget's side is whatever it reports.</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>The score is public: <a href="/api/score">/api/score</a>. The code of the server and of both widgets is on <a href="https://github.com/HemangVora/home-screen-war">GitHub</a>, under the MIT license.</p>
+    <p>An independent fan project. Not affiliated with Apple, Google or Anthropic. iPhone and Android are trademarks of their owners.</p>
+  </footer>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var plain = new Intl.NumberFormat(), short = new Intl.NumberFormat(undefined, { notation: "compact", maximumSignificantDigits: 4 });
+  var fmt = { format: function (n) { return n >= 1e7 ? short.format(n) : plain.format(n); } };   // from 10 million on: 12.04M
+  var seen = "", timer = 0;
+  function pct(part, all) { return !all ? 50 : part >= all ? 100 : part <= 0 ? 0 : Math.min(99, Math.max(1, Math.round(part / all * 100))); }
+  function chart(h) {
+    var el = $("chart"), flat = !h.length || h.every(function (v) { return v === 0; });
+    $("chartnote").textContent = flat ? "No lead to draw yet. Each hour adds one bar." : "Bars above the line: iPhone led that hour. Below: Android led.";
+    var hi = Math.max.apply(null, h.concat(0)), lo = Math.min.apply(null, h.concat(0)), span = hi - lo || 1, H = 100, y0 = hi / span * H, out = "";
+    for (var i = 0; i < h.length; i++) {
+      var v = h[i], x = (24 - h.length + i) * 10 + 1.5, size = Math.max(Math.abs(v) / span * H, v ? 1.5 : 0);
+      if (v) out += '<rect class="' + (v > 0 ? "up" : "dn") + '" x="' + x + '" y="' + (v > 0 ? y0 - size : y0).toFixed(2) + '" width="7" height="' + size.toFixed(2) + '" rx="1.5"/>';
+    }
+    el.innerHTML = '<svg viewBox="0 -2 240 104" preserveAspectRatio="none" aria-hidden="true"><line class="zero" x1="0" x2="240" y1="' + y0.toFixed(2) + '" y2="' + y0.toFixed(2) + '"/>' + out + "</svg>";
+  }
+  function draw(s) {
+    var key = JSON.stringify([s.ios, s.android, s.today, s.history]);
+    if (key === seen) return;
+    seen = key;
+    var d = s.ios - s.android, all = s.ios + s.android, p = all ? Math.min(.96, Math.max(.04, s.ios / all)) : .5;
+    document.documentElement.setAttribute("data-leader", d > 0 ? "ios" : d < 0 ? "android" : "tie");
+    $("who").textContent = d > 0 ? "iPhone leads by" : d < 0 ? "Android leads by" : "Tied at";
+    var big = fmt.format(d ? Math.abs(d) : s.ios);
+    $("lead").textContent = big; $("lead").className = "lead" + (big.length > 7 ? " longer" : big.length > 5 ? " long" : "");
+    $("ios").textContent = fmt.format(s.ios); $("and").textContent = fmt.format(s.android);
+    var a = pct(s.ios, all), b = all ? 100 - a : 50;
+    $("iosp").textContent = a + "% of the rope"; $("andp").textContent = b + "% of the rope";
+    $("bar").style.width = p * 100 + "%"; $("knot").style.left = p * 100 + "%";
+    $("rope").setAttribute("aria-label", "The rope: iPhone holds " + a + " percent, Android " + b + " percent");
+    $("tios").textContent = fmt.format(s.today.ios); $("tand").textContent = fmt.format(s.today.android);
+    chart(Array.isArray(s.history) ? s.history.slice(-24) : []);
+  }
+  function tick() {
+    clearTimeout(timer);
+    if (document.hidden) return;
+    fetch("/api/score", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (s) {
+      draw(s); $("live").className = "live"; $("live").textContent = "Live. This page reads the score every 5 seconds.";
+    }).catch(function () {
+      $("live").className = "live off"; $("live").textContent = "The score did not load. Trying again.";
+    }).then(function () { timer = setTimeout(tick, 5000); });
+  }
+  document.addEventListener("visibilitychange", tick);
+  tick();
+  $("copy").addEventListener("click", function () {
+    var text = $("prompt").textContent, done = function (ok) { $("copied").textContent = ok ? "Copied. Paste it into Claude on your phone." : "Could not copy. Select the text and copy it by hand."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    var range = document.createRange(); range.selectNodeContents($("prompt"));
+    var sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    try { done(document.execCommand("copy")); } catch (e) { done(false); }
+  });
+})();
+</script>
+</body>
+</html>

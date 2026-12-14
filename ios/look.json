@@ -1,0 +1,56 @@
+{
+  "level": 4,
+  "use": "personal",
+  "core": "Who leads and by how much, both totals, each side's share of the rope, the Pull button, pulls left of 20, and when the next pull arrives",
+  "asked": "good UI that looks striking in a phone screenshot; two clearly different colors for the two sides; the plain words iPhone and Android, no logos or brand looks",
+  "theme": false,
+  "build": "pingpong",
+  "things": ["tug-of-war rope with a knot", "centre line on the ground", "scoreboard with two totals", "team bibs in two colors", "referee's flag", "pull handle"],
+  "ideas": [
+    {
+      "name": "One rope",
+      "body": "a thick flat capsule from edge to edge, coral on the left and blue on the right, an ink knot where they meet and a tick at the centre line",
+      "holds": "left length is iPhone's share, right length is Android's, the knot is the split; the two totals face each other above it, the lead stands under it",
+      "detail": "no fibres, hands, figures or flags",
+      "own": false,
+      "ground": "#FFFFFF #14161C #E23B2E #2B63F0, dark #0D0F14",
+      "type": "rounded",
+      "rows": "no rows: two totals face each other, today's pulls as 2 short figures",
+      "fit": 5
+    },
+    {
+      "name": "Leader's ground",
+      "body": "the whole card takes the color of the side that leads, deep blue or coral, with the lead as one huge number in the middle and a thin pale rope under it",
+      "holds": "the ground says who leads, the number says by how much, the pale rope shows the shares",
+      "detail": "no second color on the card, totals small",
+      "own": false,
+      "ground": "#2450E6 #FFFFFF #FF6B57 #1A0B08, dark #17328F",
+      "type": "default",
+      "rows": "one line: both totals side by side",
+      "fit": 4
+    },
+    {
+      "name": "Split field",
+      "body": "the card itself is cut in two fields at the share point, coral field left and blue field right, each total on its own field, a white knot on the cut",
+      "holds": "the width of each field is that side's share, the knot is the split, the lead sits on the leader's field",
+      "detail": "no bar at all, the card is the rope",
+      "own": false,
+      "ground": "#F2553F #2B63F0 #FFFFFF #14161C, dark #B93A2A",
+      "type": "rounded",
+      "rows": "none: one figure per field",
+      "fit": 3
+    },
+    {
+      "name": "Quiet score",
+      "body": "white card, ink figures and gray labels, one thin blue line with a dot for the split",
+      "holds": "the dot on the line is the split of the shares, the figure over it is the lead, totals in gray at both ends",
+      "detail": "one color only, no fills",
+      "own": false,
+      "ground": "#FFFFFF #14161C #6B7280 #2B63F0, dark #121419",
+      "type": "default",
+      "rows": "two short lines of label and figure",
+      "fit": 3,
+      "calm": true
+    }
+  ]
+}

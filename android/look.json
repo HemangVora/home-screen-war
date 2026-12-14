@@ -1,0 +1,52 @@
+{
+  "level": 4,
+  "use": "personal",
+  "core": "Who leads and by how much, both totals, each side's share of the rope, the Pull button, pulls left of 20, and when the next pull arrives",
+  "asked": "good UI that looks striking in a phone screenshot; two clearly different colors for the two sides; the plain words iPhone and Android, no logos or brand looks",
+  "theme": null,
+  "manner": null,
+  "build": "pingpong",
+  "ideas": [
+    {
+      "name": "One rope",
+      "body": "split: the lead as the hero, and under it a thick flat rope from edge to edge, coral on the left and blue on the right, with a knot where they meet",
+      "move": "lane",
+      "holds": "the left length is iPhone's share of all pulls, the right length is Android's, the knot is the split; both totals stand under their ends",
+      "own": false,
+      "ground": "#FFFFFF #14161C #D43425 #2459E0, dark #0E1424",
+      "rows": "no rows: two totals face each other, today's pulls as 2 short figures",
+      "fit": 5
+    },
+    {
+      "name": "Two bands",
+      "body": "split: the card itself is 2 bands of color side by side, coral and blue, cut where the shares meet, each total on its own band",
+      "move": "split",
+      "holds": "the width of each band is that side's share, the lead stands on the band of the side that leads",
+      "own": false,
+      "ground": "#D43425 #2459E0 #FFFFFF #14161C, dark #8F2318",
+      "rows": "none: one figure on each band",
+      "fit": 3
+    },
+    {
+      "name": "Score digits",
+      "body": "split: two large totals side by side as on a scoreboard, each on a flat plate in its side's color, the lead in words between them",
+      "move": "digits",
+      "holds": "each plate holds one side's total, the plate of the side that leads is solid, the other pale",
+      "own": false,
+      "ground": "#F4F5F8 #14161C #D43425 #2459E0, dark #10131C",
+      "rows": "none: two plates and one line",
+      "fit": 4
+    },
+    {
+      "name": "Quiet lead",
+      "body": "count: the lead as plain large type and one box with both totals, one blue for the button",
+      "move": "bars",
+      "holds": "the type says who leads and by how much, one thin bar in the box shows the shares",
+      "own": false,
+      "ground": "#FFFFFF #14161C #6B7280 #2459E0, dark #121419",
+      "rows": "two lines of a name and its figure",
+      "fit": 3,
+      "calm": true
+    }
+  ]
+}
