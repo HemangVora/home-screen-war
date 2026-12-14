@@ -1,6 +1,6 @@
 {"harness": "2.0", "platform": "android", 
   "name": "Home Screen War",
-  "prompt": "Make me a Home Screen widget called Home Screen War: a global tug-of-war between iPhone and Android on one shared rope, where every widget shows the same live score. Read the score with GET https://home-screen-war.fly.dev/api/score (JSON with ios, android, total, leader, lead, today.ios, today.android, and history: up to 24 hourly values of ios minus android). A Pull button adds one pull for my side with POST https://home-screen-war.fly.dev/api/pull and the JSON body {\"team\":\"ios\"} on iPhone or iPad, {\"team\":\"android\"} on Android; the side is fixed by the device. I hold 20 pulls and get one back every 3 minutes, kept on the device. With none left the button cannot pull and the widget counts down to the next pull. If the server answers 429 or the request fails, keep my pull and still show the score. Show who leads and by how much as the big number, the rope as a two-color bar with each side's share, both totals and my pulls left; on the large size add the lead over the last 24 hours as a chart and today's pulls per side. A tap on the score opens https://home-screen-war.fly.dev/. Refresh the score every 15 minutes. Bold and clean, two clearly different colors for the two sides, the plain words iPhone and Android, no logos.",
+  "prompt": "Make me a Home Screen widget called Home Screen War: a global tug-of-war between iPhone and Android on one shared rope, where every widget shows the same live score. Read the score with GET https://home-screen-war.vercel.app/api/score (JSON with ios, android, total, leader, lead, today.ios, today.android, and history: up to 24 hourly values of ios minus android). A Pull button adds one pull for my side with POST https://home-screen-war.vercel.app/api/pull and the JSON body {\"team\":\"ios\"} on iPhone or iPad, {\"team\":\"android\"} on Android; the side is fixed by the device. I hold 20 pulls and get one back every 3 minutes, kept on the device. With none left the button cannot pull and the widget counts down to the next pull. If the server answers 429 or the request fails, keep my pull and still show the score. Show who leads and by how much as the big number, the rope as a two-color bar with each side's share, both totals and my pulls left; on the large size add the lead over the last 24 hours as a chart and today's pulls per side. A tap on the score opens https://home-screen-war.vercel.app/. Refresh the score every 15 minutes. Bold and clean, two clearly different colors for the two sides, the plain words iPhone and Android, no logos.",
   "look": {
     "level": 4,
     "style": "Score digits",
@@ -11,7 +11,7 @@
     "palette": "pale gray ground, a coral plate for iPhone, a blue plate for Android, solid for the side that leads and pale for the other; deep blue-black in dark mode",
     "type": "default, the hero 34 bold, totals 28 bold, words 15 and 13"
   },
-  "hosts": ["home-screen-war.fly.dev"],
+  "hosts": ["home-screen-war.vercel.app"],
   "connector": null,
   "updates": [
     { "kind": "poll", "origin": "asked", "words": "every 15 minutes", "minutes": 15 },

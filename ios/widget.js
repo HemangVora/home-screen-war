@@ -1,6 +1,6 @@
 // Home Screen War, the iPhone and iPad build.
 // One shared rope: every widget shows the same score, and this one pulls for iPhone.
-const HOST = "home-screen-war.fly.dev", SITE = "https://" + HOST + "/", TEAM = "ios";
+const HOST = "home-screen-war.vercel.app", SITE = "https://" + HOST + "/", TEAM = "ios";
 const MAX = 20, REFILL = 180000;   // 20 pulls, 1 back every 3 minutes
 
 // from start.js, as it is

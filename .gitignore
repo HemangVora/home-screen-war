@@ -15,3 +15,7 @@ node_modules/
 !/android/widget.js
 !/android/widget.json
 !/android/look.json
+
+# Vercel: local link and env files (the env file holds tokens)
+.vercel/
+.env*

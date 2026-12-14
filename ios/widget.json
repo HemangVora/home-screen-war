@@ -1,22 +1,40 @@
-{"skill": "172c6925.5f07ba5a", "harness": "1.1", 
-  "name": "Home Screen War",
-  "prompt": "Make me a Home Screen widget called Home Screen War: a global tug-of-war between iPhone and Android on one shared rope, where every widget shows the same live score. Read the score with GET https://home-screen-war.fly.dev/api/score (JSON with ios, android, total, leader, lead, today.ios, today.android, and history: up to 24 hourly values of ios minus android). A Pull button adds one pull for my side with POST https://home-screen-war.fly.dev/api/pull and the JSON body {\"team\":\"ios\"} on iPhone or iPad, {\"team\":\"android\"} on Android; the side is fixed by the device. I hold 20 pulls and get one back every 3 minutes, kept on the device. With none left the button cannot pull and the widget counts down to the next pull. If the server answers 429 or the request fails, keep my pull and still show the score. Show who leads and by how much as the big number, the rope as a two-color bar with each side's share, both totals and my pulls left; on the large size add the lead over the last 24 hours as a chart and today's pulls per side. A tap on the score opens https://home-screen-war.fly.dev/. Refresh the score every 15 minutes. Bold and clean, two clearly different colors for the two sides, the plain words iPhone and Android, no logos.",
-  "look": {
-    "level": 4,
-    "style": "One rope",
-    "idea": "Who leads the tug-of-war, and by how much",
-    "hero": "the lead as one number in the leader's color, over a rope that runs from edge to edge",
-    "archetype": "number",
-    "palette": "white card, coral for iPhone, blue for Android, an ink knot; near-black twin in dark mode",
-    "type": "rounded, the hero 34 and 48 bold, words 15 and 13"
+{
+ "skill": "73843462.af9ccd7e",
+ "harness": "1.1",
+ "name": "Home Screen War",
+ "prompt": "Make me a Home Screen widget called Home Screen War: a global tug-of-war between iPhone and Android on one shared rope, where every widget shows the same live score. Read the score with GET https://home-screen-war.vercel.app/api/score (JSON with ios, android, total, leader, lead, today.ios, today.android, and history: up to 24 hourly values of ios minus android). A Pull button adds one pull for my side with POST https://home-screen-war.vercel.app/api/pull and the JSON body {\"team\":\"ios\"} on iPhone or iPad, {\"team\":\"android\"} on Android; the side is fixed by the device. I hold 20 pulls and get one back every 3 minutes, kept on the device. With none left the button cannot pull and the widget counts down to the next pull. If the server answers 429 or the request fails, keep my pull and still show the score. Show who leads and by how much as the big number, the rope as a two-color bar with each side's share, both totals and my pulls left; on the large size add the lead over the last 24 hours as a chart and today's pulls per side. A tap on the score opens https://home-screen-war.vercel.app/. Refresh the score every 15 minutes. Bold and clean, two clearly different colors for the two sides, the plain words iPhone and Android, no logos.",
+ "look": {
+  "level": 4,
+  "style": "One rope",
+  "idea": "Who leads the tug-of-war, and by how much",
+  "hero": "the lead as one number in the leader's color, over a rope that runs from edge to edge",
+  "archetype": "number",
+  "palette": "white card, coral for iPhone, blue for Android, an ink knot; near-black twin in dark mode",
+  "type": "rounded, the hero 34 and 48 bold, words 15 and 13"
+ },
+ "hosts": [
+  "home-screen-war.vercel.app"
+ ],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "poll",
+   "origin": "asked",
+   "words": "every 15 minutes",
+   "minutes": 15
   },
-  "hosts": ["home-screen-war.fly.dev"],
-  "location": false,
-  "settings": [],
-  "connector": null,
-  "updates": [
-    { "kind": "poll", "origin": "asked", "words": "every 15 minutes", "minutes": 15 },
-    { "kind": "clock", "origin": "asked", "words": "counts down to the next pull", "every": "second" },
-    { "kind": "clock", "origin": "inferred", "every": 6 }
-  ]
+  {
+   "kind": "clock",
+   "origin": "asked",
+   "words": "counts down to the next pull",
+   "every": "second"
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 6
+  }
+ ]
 }

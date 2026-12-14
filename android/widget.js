@@ -1,7 +1,7 @@
 // Home Screen War, the Android build.
 // One shared rope: every widget shows the same score, and this one pulls for Android.
 const M = Modifier, P = ColorProvider, middle = Alignment.CenterVertically;
-const SITE = "https://home-screen-war.fly.dev/", MAX = 20, REFILL = 180000;   // 20 pulls, 1 back every 3 minutes
+const SITE = "https://home-screen-war.vercel.app/", MAX = 20, REFILL = 180000;   // 20 pulls, 1 back every 3 minutes
 // Coral for iPhone, blue for Android. Each side has a solid plate (it leads or ties), the ink on that, and a pale plate (it trails).
 const K = { ground: P("#F4F5F8", "#10131C"), ink: P("#14161C", "#F2F3F5"), soft: P("#4A4F5A", "#B9BDC7"), line: P("#A9AFBC", "#555B6B"), box: P("#E4E7EE", "#232733"),
   ios: P("#CF3222", "#FF6B5C"), onIos: P("#FFFFFF", "#2B0B07"), iosPale: P("#F6CFCA", "#4D2427"),

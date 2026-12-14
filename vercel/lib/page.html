@@ -12,8 +12,11 @@
 <meta property="og:title" content="Home Screen War: iPhone vs Android, one rope">
 <meta property="og:description" content="A global tug-of-war played from a Home Screen widget. Every tap pulls for your side. See the live score and enlist.">
 <meta property="og:url" content="{{URL}}/">
-{{OGIMG}}
-<meta name="twitter:card" content="{{CARD}}">
+<meta property="og:image" content="{{URL}}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="{{URL}}/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Home Screen War: iPhone vs Android, one rope">
 <meta name="twitter:description" content="A global tug-of-war played from a Home Screen widget. Every tap pulls for your side. See the live score and enlist.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='15' height='32' rx='4' fill='%23CF3222'/%3E%3Crect x='17' width='15' height='32' rx='4' fill='%232459E0'/%3E%3C/svg%3E">
@@ -183,11 +186,15 @@ footer { padding: 8px 0 48px; font-size: 14px; color: var(--soft); } footer p { 
   function tick() {
     clearTimeout(timer);
     if (document.hidden) return;
-    fetch("/api/score", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (s) {
+    fetch("/api/score").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (s) {
       draw(s); $("live").className = "live"; $("live").textContent = "Live. This page reads the score every 5 seconds.";
-    }).catch(function () {
-      $("live").className = "live off"; $("live").textContent = "The score did not load. Trying again.";
-    }).then(function () { timer = setTimeout(tick, 5000); });
+    }).catch(function (e) {
+      // 503: the store behind the score is not connected (or not answering). Before any score was shown, say so plainly.
+      var early = e && e.message === "503" && !seen;
+      if (early) $("who").textContent = "The war has not started yet";
+      $("live").className = "live off"; $("live").textContent = early ? "The score store is not connected yet. This page tries again by itself." : "The score did not load. Trying again.";
+      return early;
+    }).then(function (early) { timer = setTimeout(tick, early ? 30000 : 5000); });
   }
   document.addEventListener("visibilitychange", tick);
   tick();
